@@ -1,7 +1,23 @@
 import { AppShell } from "@/components/layout/AppShell";
 
 export default function TasksPage() {
-  const rows = [
+  type MonitoringTaskRow = {
+    title: string;
+    code: string;
+    type: string;
+    typeClass: string;
+    assignee: string;
+    avatar: string;
+    deadline: string;
+    status: string;
+    statusClass: string;
+    dotClass: string;
+    bulletClass: string;
+    rowClass: string;
+    deadlineClass?: string;
+  };
+
+  const rows: MonitoringTaskRow[] = [
     {
       title: "Oylik oila baholashi",
       code: "#TSK-8821",
@@ -79,7 +95,7 @@ export default function TasksPage() {
       rowClass: "bg-rose-50/20",
       deadlineClass: "font-bold text-rose-600",
     },
-  ] as const;
+  ];
 
   return (
     <AppShell contentClassName="flex-1 p-8">
